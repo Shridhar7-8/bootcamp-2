@@ -3,11 +3,14 @@ from models.models import db, User
 from werkzeug.security import generate_password_hash
 
 
+from controllers.controllers import controllers
+
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///bootcamp2.sqlite'
 app.config['SECRET_KEY'] = "bootcamp_2"
 
 db.init_app(app)
+app.register_blueprint(controllers)
 
 
 def create_admin_user():
@@ -38,4 +41,8 @@ with app.app_context():
 
 if __name__ == "__main__":
     app.run(debug = True)
+
+
+
+
 
